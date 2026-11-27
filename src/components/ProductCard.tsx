@@ -7,9 +7,10 @@ interface ProductCardProps {
   onEdit?: (product: Product) => void
   onDelete?: (product: Product) => void
   listView?: "list1" | "list2"
+  isModal?: boolean
 }
 
-export function ProductCard({ product, onViewDetails, onEdit, onDelete, listView }: ProductCardProps) {
+export function ProductCard({ product, onViewDetails, onEdit, onDelete, listView, isModal }: ProductCardProps) {
   const isAdminMode = onEdit || onDelete
   const handleViewDetails = (product: Product) => {
     if (isAdminMode) return;
@@ -37,18 +38,18 @@ export function ProductCard({ product, onViewDetails, onEdit, onDelete, listView
   const cardBody = (
     <div
       onClick={() => handleViewDetails(product)}
-      className={` ${product.active ? '' : 'grayscale-75'} relative bg-white ${hasOffer ? 'rounded-[9px]' : 'rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 max-w-75'}  ${isAdminMode ? 'min-h-86' : 'min-h-74'}  transform flex flex-col justify-between pb-2 p-3 `}>
+      className={` ${product.active ? '' : 'grayscale-75'} relative bg-white ${hasOffer ? 'rounded-[9px]' : 'rounded-xl shadow-md hover:shadow-lg transition-shadow duration-300 max-w-75'}  ${isAdminMode ? 'min-h-86' : 'min-h-74'}  transform flex flex-col justify-between pb-2 p-3  h-full`}>
       {marquee}
       {/* Imagen */}
       {
         !product.active && <div className='bg-gray-500 text-white w-[90%] p-1 absolute z-100 top-4 flex justify-center  items-center'>Agotado</div>
       }
       <div>
-        <div className="relative w-full h-40  overflow-hidden">
+        <div className={`relative w-full ${isModal ? "" : "max-h-48 "} overflow-hidden`}>
           <img
             src={product.ima_url || 'https://via.placeholder.com/300x300?text=No+Image'}
             alt={product.name}
-            className="w-full h-40 object-cover transition-transform duration-300 hover:scale-105"
+            className={`w-full ${isModal ? "h-60 object-scale-down" : "object-cover min-h-40"}  transition-transform duration-300 hover:scale-105`}
           />
         </div>
 
@@ -64,81 +65,81 @@ export function ProductCard({ product, onViewDetails, onEdit, onDelete, listView
           <p translate="no" className="text-sm md:text-base text-gray-600  line-clamp-1">
             {product.description}
           </p>
+          {/* Precio y Peso / Tags */}
+          <div className="flex flex-col   gap-1 mb-1 ">
+            {product.tags && product.tags.length > 0 ? (
+              product.tags.map((tag, index) => {
+                const indexToSeparate = tag.indexOf("$")
+                let pricePart
+                let weightPart
+                if (indexToSeparate != -1) {
+                  pricePart = tag.slice(0, indexToSeparate)
+                  weightPart = tag.slice(indexToSeparate)
+                }
+                return pricePart && weightPart ? (
+                  <div
+                    key={index}
+                    className="bg-blue-50 rounded-lg text-sm  flex items-center justify-start p-1 gap-2"
+                  >
+                    <span className="font-bold text-black">{pricePart}</span>
+
+                    <span className="font-bold text-blue-600">{weightPart}</span>
+                  </div>
+                ) : (
+
+
+                  <div
+                    key={index}
+                    className="bg-blue-50 rounded-lg text-sm  flex items-center justify-start p-1 gap-2"
+                  >
+                    <span className="font-bold text-blue-600">{tag}</span>
+                  </div>
+                )
+
+              })
+            ) : (
+              <>
+                <div className="bg-blue-50 rounded-lg text-sm  flex items-center justify-start p-1 gap-2">
+                  <span className="text-gray-700 font-semibold">Precio :</span>
+                  <div className="flex items-center gap-2">
+                    {product.discount && product.discount > 0 ? (
+                      <>
+                        <div className="relative inline-block">
+                          <span className="line-through text-gray-500 text-sm">
+                            ${selectedPrice.toFixed(2)}
+                          </span>
+                          <div className="absolute -top-4 left-1 bg-red-500 text-white px-1.5 py-0.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap">
+                            -{product.discount}%
+                          </div>
+                        </div>
+                        <span className="font-bold text-red-600 text-sm">
+                          ${(selectedPrice * (1 - product.discount / 100)).toFixed(2)}
+                        </span>
+                      </>
+                    ) : (
+                      <span className="font-bold text-blue-600">
+                        ${selectedPrice.toFixed(2)}
+                      </span>
+                    )}
+                  </div>
+                </div>
+
+                {product.weight && product.weight > 0 && (
+                  <div className="bg-blue-50 rounded-lg text-sm flex items-center justify-start  p-1  gap-3">
+                    <span className="text-gray-700 font-semibold">Peso:</span>
+                    <span className="text-sm text-gray-600 font-medium">
+                      {product.weight} {product.und_weigth || 'kg'}
+                    </span>
+                  </div>
+                )}
+              </>
+            )}
+          </div>
         </div>
       </div>
 
 
 
-      {/* Precio y Peso / Tags */}
-      <div className="flex flex-col   gap-1 mb-1 ">
-        {product.tags && product.tags.length > 0 ? (
-          product.tags.map((tag, index) => {
-            const indexToSeparate = tag.indexOf("$")
-            let pricePart
-            let weightPart
-            if (indexToSeparate != -1) {
-              pricePart = tag.slice(0, indexToSeparate)
-              weightPart = tag.slice(indexToSeparate)
-            }
-            return pricePart && weightPart ? (
-              <div
-                key={index}
-                className="bg-blue-50 rounded-lg text-sm  flex items-center justify-start p-1 gap-2"
-              >
-                <span className="font-bold text-black">{pricePart}</span>
-
-                <span className="font-bold text-blue-600">{weightPart}</span>
-              </div>
-            ) : (
-
-
-              <div
-                key={index}
-                className="bg-blue-50 rounded-lg text-sm  flex items-center justify-start p-1 gap-2"
-              >
-                <span className="font-bold text-blue-600">{tag}</span>
-              </div>
-            )
-
-          })
-        ) : (
-          <>
-            <div className="bg-blue-50 rounded-lg text-sm  flex items-center justify-start p-1 gap-2">
-              <span className="text-gray-700 font-semibold">Precio :</span>
-              <div className="flex items-center gap-2">
-                {product.discount && product.discount > 0 ? (
-                  <>
-                    <div className="relative inline-block">
-                      <span className="line-through text-gray-500 text-sm">
-                        ${selectedPrice.toFixed(2)}
-                      </span>
-                      <div className="absolute -top-4 left-1 bg-red-500 text-white px-1.5 py-0.5 rounded-full text-xs font-bold shadow-lg whitespace-nowrap">
-                        -{product.discount}%
-                      </div>
-                    </div>
-                    <span className="font-bold text-red-600 text-sm">
-                      ${(selectedPrice * (1 - product.discount / 100)).toFixed(2)}
-                    </span>
-                  </>
-                ) : (
-                  <span className="font-bold text-blue-600">
-                    ${selectedPrice.toFixed(2)}
-                  </span>
-                )}
-              </div>
-            </div>
-
-            {product.weight && product.weight > 0 && (
-              <div className="bg-blue-50 rounded-lg text-sm flex items-center justify-start  p-1  gap-3">
-                <span className="text-gray-700 font-semibold">Peso:</span>
-                <span className="text-sm text-gray-600 font-medium">
-                  {product.weight} {product.und_weigth || 'kg'}
-                </span>
-              </div>
-            )}
-          </>
-        )}
-      </div>
 
       {/* Botones */}
       {isAdminMode ? (

@@ -59,7 +59,7 @@ export function ProductModal({ product, onClose, onProductUpdated, user, listVie
 
                 {/* Contenido - Usar ProductCard sin botón Ver */}
                 <div className="p-2 flex justify-center">
-                    <ProductCard product={product} listView={listView} />
+                    <ProductCard product={product} listView={listView} isModal={true} />
                 </div>
 
                 {/* Estado agotado */}
