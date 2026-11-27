@@ -57,11 +57,13 @@ export function HomePage() {
             const matchesCategory =
                 selectedCategoryId === null ||
                 product.category_id === selectedCategoryId;
+            const normalizedTags = product.tags ? product.tags.map((tag) => normalizeString(tag)) : []
+
 
             const matchesSearch =
                 normalizeString(product.name).includes(normalizedSearch) ||
-                normalizeString(product.description || '').includes(normalizedSearch);
-
+                normalizeString(product.description || '').includes(normalizedSearch) ||
+                normalizedTags.some((tag) => tag.includes(normalizedSearch))
 
 
             return matchesCategory && matchesSearch;

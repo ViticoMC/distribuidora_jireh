@@ -62,7 +62,9 @@ export default function AumentoPrecio({
             const normalizedSearch = searchTerm.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
             const normalizedName = product.name.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
             const normalizedDescription = (product.description || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
-            const matchesSearch = normalizedName.includes(normalizedSearch) || normalizedDescription.includes(normalizedSearch)
+            const normalizedTags = product.tags ? product.tags.map((tag) => tag.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '')) : []
+            console.log(normalizedTags)
+            const matchesSearch = normalizedName.includes(normalizedSearch) || normalizedDescription.includes(normalizedSearch) || normalizedTags.some((tag) => tag.includes(normalizedSearch))
 
             const matchesCategory = selectedCategoryFilter === null || product.category_id === selectedCategoryFilter
             return matchesSearch && matchesCategory
@@ -116,11 +118,10 @@ export default function AumentoPrecio({
                                         ? eliminarProductoSeleccionado(product)
                                         : setProductsToAument([...productsToAument, product])
                                 }
-                                className={`w-full cursor-pointer px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${
-                                    isSelected
-                                        ? 'bg-red-600 text-white hover:bg-red-700'
-                                        : 'bg-blue-600 text-white hover:bg-blue-700'
-                                }`}
+                                className={`w-full cursor-pointer px-4 py-2 text-sm font-semibold rounded-lg transition-colors ${isSelected
+                                    ? 'bg-red-600 text-white hover:bg-red-700'
+                                    : 'bg-blue-600 text-white hover:bg-blue-700'
+                                    }`}
                             >
                                 {isSelected ? "Quitar selección" : "Seleccionar producto"}
                             </button>

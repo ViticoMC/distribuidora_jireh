@@ -247,9 +247,13 @@ export function AdminPage() {
             }
 
             const normalizedSearch = normalizeString(searchProducts)
+            const normalizedTags = product.tags ? product.tags.map((tag) => normalizeString(tag)) : []
+
+
             const matchesSearch =
                 normalizeString(product.name).includes(normalizedSearch) ||
-                normalizeString(product.description || '').includes(normalizedSearch)
+                normalizeString(product.description || '').includes(normalizedSearch) ||
+                normalizedTags.some((tag) => tag.includes(normalizedSearch))
             const matchesCategory = selectedCategoryFilter === null || product.category_id === selectedCategoryFilter
             return matchesSearch && matchesCategory
         })
