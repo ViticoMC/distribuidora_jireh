@@ -49,7 +49,7 @@ export function ProductCard({ product, onViewDetails, onEdit, onDelete, listView
           <img
             src={product.ima_url || 'https://via.placeholder.com/300x300?text=No+Image'}
             alt={product.name}
-            className={`w-full ${isModal ? "h-60 object-scale-down" : "object-cover min-h-40"}  transition-transform duration-300 hover:scale-105`}
+            className={`w-full ${isModal ? "h-60 " : " min-h-40"}  object-scale-down transition-transform duration-300 hover:scale-105`}
           />
         </div>
 
