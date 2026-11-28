@@ -25,7 +25,7 @@ export function Header({ user }: { user?: User | null }) {
                 <h1 className="text-4xl font-bold text-blue-600 truncate">
                     Distribuidora Jireh
                 </h1>
-                <p>Explora y filtra nuestro catálogo de productos.</p>
+                <p className="text-sm sm:text-lg">Explora y filtra nuestro catálogo de productos.</p>
             </div>
 
             {/* Botones de usuario/admin */}
